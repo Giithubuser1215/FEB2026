@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sahil ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="locked">
+
+<div id="lock-screen">
+    <div class="lock-card">
+        <div class="lock-icon-wrapper">
+            <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_fp7svyno.json"
+                background="transparent" speed="1"
+                style="width:120px;height:120px;" autoplay>
+            </lottie-player>
+        </div>
+
+        <h2 class="lock-title">Love Vault 🔒</h2>
+        <p class="lock-subtitle">To enter into, enter our date:</p>
+
+        <div class="input-group">
+            <input type="password" id="passcode" class="lock-input" placeholder="DDMM" maxlength="4" inputmode="numeric">
+            <button class="lock-btn" onclick="checkPasscode()">➜</button>
+        </div>
+
+        <p id="lock-error">Incorrect! Try remembering 12... 🤫</p>
+    </div>
+</div>
+
+<div class="container">
+    <h1 id="typewriter-h1" style="margin-top:10px;min-height:1.2em;"></h1>
+
+    <div style="width:50%;height:1px;background:rgba(255,255,255,0.3);margin:20px auto;"></div>
+
+    <p>
+        HAPPY VALENTINE'S DAY<br>
+        <span style="font-size:0.9rem;opacity:0.8;">From Your, यज्ञा 🌸</span>
+    </p>
+
+    <button class="btn" onclick="startJourney()">START OUR JOURNEY ❤️</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function checkPasscode() {
+    const code = document.getElementById('passcode').value;
+    const errorMsg = document.getElementById('lock-error');
+    const screen = document.getElementById('lock-screen');
+
+    if (code === "1215") {
+        sessionStorage.setItem('unlocked', 'true');
+        screen.classList.add('unlocked-anim');
+
+        setTimeout(() => {
+            document.body.classList.remove('locked');
+            screen.style.display = 'none';
+            if (typeof typeWriter === "function") {
+                typeWriter("typewriter-h1", "My Dear SAHIL ,", 150);
+            }
+        }, 900);
+    } else {
+        errorMsg.style.opacity = '1';
+        document.getElementById('passcode').value = '';
+        document.querySelector('.lock-card').classList.add('shake-anim');
+        setTimeout(() => {
+            document.querySelector('.lock-card').classList.remove('shake-anim');
+        }, 500);
+    }
+}
+
+if (sessionStorage.getItem('unlocked') === 'true') {
+    document.getElementById('lock-screen').style.display = 'none';
+    document.body.classList.remove('locked');
+    window.onload = () => {
+        if (typeof typeWriter === "function") {
+            typeWriter("typewriter-h1", "MY DEAR SAHIL,", 150);
+        }
+    };
+}
+
+function startJourney() {
+    window.location.href = 'page01.html';
+}
+</script>
+
+</body>
+</html>

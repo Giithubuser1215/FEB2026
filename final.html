@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sahil ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    
+    <style>
+        /* Specific animations for this page */
+        @keyframes float-bob {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .restart-btn {
+            animation: float-bob 3s ease-in-out infinite;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .restart-btn:hover {
+            opacity: 1;
+            background: rgba(229, 195, 166, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .footer-final {
+            margin-top: 50px;       
+            margin-bottom: 30px;    
+            width: 100%;
+            text-align: center;
+            position: relative;     
+            z-index: 10;
+        }
+        
+        .footer-final p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .giant-yes-btn {
+            font-size: 2.5rem !important;
+            padding: 25px 80px !important;
+            background: linear-gradient(45deg, #ff0066, #ffcc00) !important;
+            border: 4px solid white !important;
+            box-shadow: 0 0 50px rgba(255, 0, 102, 0.8) !important;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            display: inline-block;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif !important;
+            white-space: nowrap;
+        }
+        
+        /* Fireworks Particles */
+        .firework {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px white;
+        }
+
+        /* Ensure No Button has smoother movement */
+        #noBtn {
+            transition: top 0.3s ease, left 0.3s ease;
+            position: relative; /* Default state */
+            max-width: 90vw; /* Prevent button from ever being wider than screen */
+        }
+        
+        /* Stop horizontal scroll */
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>FEBRUARY , 2026</h2>
+
+        <lottie-player src="year.json" background="transparent" speed="1" style="width: 100%; max-width: 300px; height: auto;" autoplay></lottie-player>
+
+        <p>
+            Happy one year to us, Sahil.<br><br>
+            This year with you has been full of small moments<br>
+            that meant everything—talks, smiles, hugs, and kisses<br>
+            that slowly became my happiness.<br><br>
+            Happy Valentine’s Day.<br>
+            Choosing you has been the SPECIAL and Most beautiful thing<br>
+            I’ve ever done. ❤️
+        </p>
+
+        <div class="spacer"></div>
+        
+        <h1 id="proposal-text" style="font-size: 2.2rem; color: var(--accent-rose); min-height: 3em;"></h1>
+
+        <div class="spacer"></div>
+
+        <div class="button-box" style="margin-top: 20px; display: flex; gap: 20px; justify-content: center; position: relative; flex-wrap: wrap; height: 60px;">
+            <button class="btn" onclick="celebrateLove()">YES! 💖</button>
+            
+            <button class="btn" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()" onclick="transformToYes()">NO 😢</button>
+        </div>
+
+        <div id="giant-yes-box" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000; text-align: center; width: 100%;">
+            <p style="color: white; font-size: 1.5rem; margin-bottom: 20px; text-shadow: 0 2px 4px black; font-weight: bold;">THERE IS NO "NO"! 😆</p>
+            <button class="btn giant-yes-btn" onclick="celebrateLove()">YES! 💖</button>
+        </div>
+
+        <div id="success-msg" style="display:none; margin-top: 20px;">
+            <h2 style="color: var(--accent-gold); font-size: 1.5rem;">🥳 YAYYY! I KNEW IT! "TU HO BOLSHIL💕"</h2>
+            <lottie-player src="hug.json" background="transparent" speed="1" style="width: 200px; height: 200px;" autoplay></lottie-player>
+        </div>
+
+        <a href="index.html" class="btn restart-btn" onclick="sessionStorage.removeItem('unlocked')" style="font-size: 0.8rem; padding: 10px 25px;">
+            ↻ VIEW JOURNEY AGAIN
+        </a>
+    </div>
+
+    <div class="footer-final">
+        <h1 class="grand-love-msg">I LOVE YOU KHUPPP JASTTT SAUU 💖<br>FOREVER YOURS
+            <hr>Now See At , Me kiti god Hastey :)
+        </h1>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Trigger typewriter on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if(typeof typeWriter === "function") {
+                     typeWriter("proposal-text", "“Will you be my permanent Valentine?”", 100);
+                } else {
+                     document.getElementById("proposal-text").innerText = "“Will you be my permanent Valentine?”";
+                }
+            }, 500); 
+            
+            // Auto scroll logic
+            setTimeout(() => {
+                const scrollInterval = setInterval(() => {
+                    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 5) {
+                        clearInterval(scrollInterval);
+                    }
+                    window.scrollBy(0, 1);
+                }, 15);
+                window.addEventListener('touchstart', () => clearInterval(scrollInterval));
+                window.addEventListener('wheel', () => clearInterval(scrollInterval));
+            }, 2500);
+        });
+
+        // 1. SAFE RUNAWAY LOGIC (Prevents Off-Screen)
+        function moveButton() {
+            const noBtn = document.getElementById("noBtn");
+            if(noBtn) {
+                // Ensure the button actually leaves the normal flow
+                noBtn.style.position = "fixed"; 
+                noBtn.style.zIndex = "1000";
+                
+                // Get Accurate Viewport Size (Handles mobile browsers better)
+                const vw = Math.min(document.documentElement.clientWidth || window.innerWidth);
+                const vh = Math.min(document.documentElement.clientHeight || window.innerHeight);
+
+                // Get Button Dimensions
+                const btnW = noBtn.offsetWidth;
+                const btnH = noBtn.offsetHeight;
+                
+                // SAFETY MARGIN: 20px from edges
+                const padding = 20;
+
+                // Calculate Valid Range
+                // We restrict it to the central 80% of screen to be super safe
+                const minX = padding;
+                const maxX = vw - btnW - padding;
+                
+                const minY = padding;
+                const maxY = vh - btnH - padding;
+
+                // Random Position strictly within safe zone
+                const randomX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+                const randomY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+                
+                // Apply new position
+                noBtn.style.left = randomX + "px";
+                noBtn.style.top = randomY + "px";
+            }
+        }
+
+        // 2. GIANT YES LOGIC (The "Trap")
+        function transformToYes() {
+            document.querySelector('.button-box').style.display = 'none';
+            document.getElementById('giant-yes-box').style.display = 'block';
+            document.querySelector('.container').style.filter = "blur(5px)";
+            launchFireworks(); // Fireworks on Transform too!
+        }
+
+        // 3. FIREWORKS ENGINE
+        function launchFireworks() {
+            const colors = ['#ff0040', '#00ff80', '#ff00ff', '#ffff00', '#00ffff'];
+            for(let i=0; i<80; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework';
+                    document.body.appendChild(particle);
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+                    particle.style.left = startX + 'px';
+                    particle.style.top = startY + 'px';
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 8 + Math.random() * 12; 
+                    let posX = startX;
+                    let posY = startY;
+                    let velX = Math.cos(angle) * velocity;
+                    let velY = Math.sin(angle) * velocity;
+                    let life = 100;
+                    const interval = setInterval(() => {
+                        posX += velX;
+                        posY += velY;
+                        velY += 0.3; 
+                        velX *= 0.96; 
+                        velY *= 0.96;
+                        particle.style.left = posX + 'px';
+                        particle.style.top = posY + 'px';
+                        particle.style.opacity = life / 100;
+                        life--;
+                        if(life <= 0) {
+                            clearInterval(interval);
+                            particle.remove();
+                        }
+                    }, 20);
+                }, i * 5);
+            }
+        }
+
+        // 4. CELEBRATION LOGIC (Main)
+        function celebrateLove() {
+            document.querySelector('.button-box').style.display = 'none';
+            document.getElementById('giant-yes-box').style.display = 'none';
+            document.querySelector('.container').style.filter = "none";
+            
+            const successMsg = document.getElementById('success-msg');
+            successMsg.style.display = 'block';
+            
+            const player = successMsg.querySelector('lottie-player');
+            if(player) player.play();
+
+            // Fire lanterns if available
+            if (typeof createLantern === 'function') {
+                for(let i=0; i<20; i++) setTimeout(createLantern, i * 200);
+            }
+            
+            // FIREWORKS!
+            launchFireworks();
+        }
+    </script>
+</body>
+</html>
